@@ -1,6 +1,15 @@
 import axios, { AxiosResponse } from 'axios'
 import { URL, URLSearchParams } from 'url';
 
+// Backend error bodies are either a plain string or { message }; passing the object straight to
+// `new Error()` would give the useless message "[object Object]".
+const errorMessageFrom = (error: any): string => {
+    const data = error.response?.data
+    if (typeof data === 'string' && data) return data
+    if (data && typeof data.message === 'string') return data.message
+    return error.message ?? String(error)
+}
+
 export default class HttpClient
 {
     private defaultHeaders: any = {};
@@ -57,7 +66,7 @@ export default class HttpClient
 
             return response.data;
         } catch (error) {            
-            throw new Error(error.response?.data ?? error);
+            throw new Error(errorMessageFrom(error));
         }
     }
 
@@ -79,7 +88,7 @@ export default class HttpClient
 
             return response.data;
         } catch (error) {
-            throw new Error(error.response?.data ?? error);
+            throw new Error(errorMessageFrom(error));
         }
     }
 
