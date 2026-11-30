@@ -20,6 +20,15 @@ class OrderService extends BaseService_1.BaseService {
             const order = this.httpClient.post(`${this.baseUrl}/${orderId}/confirm`, {}, this.requestParams, this.requestHeaders);
             return order;
         });
+        this.markAsPaid = (orderId) => __awaiter(this, void 0, void 0, function* () {
+            var _a, _b, _c;
+            try {
+                return yield this.httpClient.post(`${this.baseUrl}/${orderId}/mark-as-paid`, {}, this.requestParams, this.requestHeaders);
+            }
+            catch (error) {
+                throw new Error((_c = (_b = (_a = error.response) === null || _a === void 0 ? void 0 : _a.data) === null || _b === void 0 ? void 0 : _b.message) !== null && _c !== void 0 ? _c : error.message);
+            }
+        });
         this.addPayment = (orderId, payment) => __awaiter(this, void 0, void 0, function* () {
             const order = this.httpClient.post(`${this.baseUrl}/${orderId}/payments`, payment, this.requestParams, this.requestHeaders);
             return order;
