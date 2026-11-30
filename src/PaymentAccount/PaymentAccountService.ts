@@ -19,6 +19,25 @@ export interface PaymentProviderAccountInterface
     lastSyncedAt?: string;
 }
 
+export interface StripeMethodSettingInterface
+{
+    code: string;
+    label: string;
+    inStripe: boolean;
+    offered: boolean;
+    supported: boolean;
+    warning?: string;
+    dashboardUrl?: string;
+}
+
+export interface StripeMethodSettingsInterface
+{
+    methods: StripeMethodSettingInterface[];
+    wallets: { applePay: boolean; googlePay: boolean };
+    methodsReadAt?: string;
+    methodsReadFailed: boolean;
+}
+
 export class PaymentAccountService extends BaseService<PaymentProviderAccountInterface>
 {
     protected baseUrl = `${this.params.extensionApiUrl}/accounts`;
@@ -70,5 +89,30 @@ export class PaymentAccountService extends BaseService<PaymentProviderAccountInt
         )
 
         return account;
+    }
+
+    getMethods = async(accountId: string, refresh = false): Promise<StripeMethodSettingsInterface> => {
+        try {
+            return await this.httpClient.get(
+                `${this.baseUrl}/${accountId}/methods`,
+                { ...this.requestParams, ...(refresh ? { refresh: 'true' } : {}) },
+                {}
+            )
+        } catch (error: any) {
+            throw new Error(error.response?.data?.message ?? error.message)
+        }
+    }
+
+    updateMethods = async(accountId: string, methods: Record<string, boolean>): Promise<StripeMethodSettingsInterface> => {
+        try {
+            return await this.httpClient.patch(
+                `${this.baseUrl}/${accountId}/methods`,
+                { methods },
+                this.requestParams,
+                {}
+            )
+        } catch (error: any) {
+            throw new Error(error.response?.data?.message ?? error.message)
+        }
     }
 }
