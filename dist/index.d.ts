@@ -9,6 +9,7 @@ import { ShopService } from "./Shop/ShopService";
 import { TaxService } from "./Tax/TaxService";
 import { UserService } from "./User/UserService";
 import { LanguageService } from "./Language/LanguageService";
+import { ManualPaymentMethodService } from "./PaymentAccount/ManualPaymentMethodService";
 import { PaymentAccountService } from "./PaymentAccount/PaymentAccountService";
 export interface ApiParamsInterface {
     accessToken?: string;
@@ -35,4 +36,5 @@ export declare function apiConnector(params: ApiParamsInterface): {
     users: UserService;
     languages: LanguageService;
     paymentAccounts: PaymentAccountService;
+    manualPaymentMethods: ManualPaymentMethodService;
 };

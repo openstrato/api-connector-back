@@ -11,6 +11,17 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 const axios_1 = require("axios");
 const url_1 = require("url");
+// Backend error bodies are either a plain string or { message }; passing the object straight to
+// `new Error()` would give the useless message "[object Object]".
+const errorMessageFrom = (error) => {
+    var _a, _b;
+    const data = (_a = error.response) === null || _a === void 0 ? void 0 : _a.data;
+    if (typeof data === 'string' && data)
+        return data;
+    if (data && typeof data.message === 'string')
+        return data.message;
+    return (_b = error.message) !== null && _b !== void 0 ? _b : String(error);
+};
 class HttpClient {
     constructor(accessToken, channelToken) {
         this.defaultHeaders = {};
@@ -36,7 +47,6 @@ class HttpClient {
         });
     }
     post(url, data, params, headers = {}) {
-        var _a, _b;
         return __awaiter(this, void 0, void 0, function* () {
             console.log('post XXX');
             try {
@@ -48,12 +58,11 @@ class HttpClient {
                 return response.data;
             }
             catch (error) {
-                throw new Error((_b = (_a = error.response) === null || _a === void 0 ? void 0 : _a.data) !== null && _b !== void 0 ? _b : error);
+                throw new Error(errorMessageFrom(error));
             }
         });
     }
     patch(url, data, params, headers = {}) {
-        var _a, _b;
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 const response = yield axios_1.default.patch(url, data, {
@@ -64,7 +73,7 @@ class HttpClient {
                 return response.data;
             }
             catch (error) {
-                throw new Error((_b = (_a = error.response) === null || _a === void 0 ? void 0 : _a.data) !== null && _b !== void 0 ? _b : error);
+                throw new Error(errorMessageFrom(error));
             }
         });
     }

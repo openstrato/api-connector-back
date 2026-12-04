@@ -14,6 +14,7 @@ const ShopService_1 = require("./Shop/ShopService");
 const TaxService_1 = require("./Tax/TaxService");
 const UserService_1 = require("./User/UserService");
 const LanguageService_1 = require("./Language/LanguageService");
+const ManualPaymentMethodService_1 = require("./PaymentAccount/ManualPaymentMethodService");
 const PaymentAccountService_1 = require("./PaymentAccount/PaymentAccountService");
 const defaultParams = {
     accessToken: undefined,
@@ -47,6 +48,7 @@ function apiConnector(params) {
     const userService = new UserService_1.UserService(params, httpClient);
     const languageService = new LanguageService_1.LanguageService(params, httpClient);
     const paymentAccountService = new PaymentAccountService_1.PaymentAccountService(params, httpClient);
+    const manualPaymentMethodService = new ManualPaymentMethodService_1.ManualPaymentMethodService(params, httpClient);
     // - handle payment methods
     // - ability to add a payment (other than stripe)
     const connector = {
@@ -62,6 +64,7 @@ function apiConnector(params) {
         users: userService,
         languages: languageService,
         paymentAccounts: paymentAccountService,
+        manualPaymentMethods: manualPaymentMethodService,
     };
     return connector;
 }

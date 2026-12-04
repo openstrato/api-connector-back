@@ -36,6 +36,10 @@ export interface PaymentMethodInterface
 {
     methodId: string;
     methodCode: string;
+    label?: string;
+    instructions?: string;
+    provider?: string;
+    requiresManualPaymentConfirmation?: boolean;
 }
 
 export interface OrderPaymentInterface
@@ -91,6 +95,20 @@ export class OrderService extends BaseService<OrderInterface, OrderCreateInterfa
         );
 
         return order;
+    }
+
+    markAsPaid = async(orderId: string): Promise<OrderInterface> =>
+    {
+        try {
+            return await this.httpClient.post(
+                `${this.baseUrl}/${orderId}/mark-as-paid`,
+                {},
+                this.requestParams,
+                this.requestHeaders
+            );
+        } catch (error: any) {
+            throw new Error(error.response?.data?.message ?? error.message)
+        }
     }
 
     addPayment = async(orderId: string, payment: OrderPaymentAddInterface): Promise<OrderInterface> =>

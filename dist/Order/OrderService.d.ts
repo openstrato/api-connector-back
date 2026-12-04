@@ -33,6 +33,10 @@ export interface OrderInterface {
 export interface PaymentMethodInterface {
     methodId: string;
     methodCode: string;
+    label?: string;
+    instructions?: string;
+    provider?: string;
+    requiresManualPaymentConfirmation?: boolean;
 }
 export interface OrderPaymentInterface {
     id?: string;
@@ -64,6 +68,7 @@ export declare class OrderService extends BaseService<OrderInterface, OrderCreat
     protected baseUrl: string;
     constructor(params: ApiParamsInterface, httpClient: HttpClient, orderCalculator: OrderCalculator);
     confirm: (orderId: string) => Promise<OrderInterface>;
+    markAsPaid: (orderId: string) => Promise<OrderInterface>;
     addPayment: (orderId: string, payment: OrderPaymentAddInterface) => Promise<OrderInterface>;
     updatePaymentStatus: (orderId: string, paymentId: string, status: string) => Promise<OrderInterface>;
     calculate: (cart: CartInterface, currency: string) => PriceInterface;
