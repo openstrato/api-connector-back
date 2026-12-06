@@ -19,21 +19,24 @@ export interface PaymentProviderAccountInterface
     lastSyncedAt?: string;
 }
 
-export interface StripeMethodSettingInterface
+export interface PaymentMethodSettingInterface
 {
     code: string;
     label: string;
-    inStripe: boolean;
+    // State on the payment provider's side (read-only)
+    availableAtProvider: boolean;
+    // Our toggle: offered at checkout
     offered: boolean;
     supported: boolean;
     warning?: string;
-    dashboardUrl?: string;
+    providerDashboardUrl?: string;
 }
 
-export interface StripeMethodSettingsInterface
+export interface PaymentMethodSettingsInterface
 {
-    methods: StripeMethodSettingInterface[];
-    wallets: { applePay: boolean; googlePay: boolean };
+    methods: PaymentMethodSettingInterface[];
+    // Data only some providers have (e.g. Stripe: { wallets: { applePay, googlePay } })
+    providerData?: Record<string, unknown>;
     methodsReadAt?: string;
     methodsReadFailed: boolean;
 }
@@ -91,7 +94,7 @@ export class PaymentAccountService extends BaseService<PaymentProviderAccountInt
         return account;
     }
 
-    getMethods = async(accountId: string, refresh = false): Promise<StripeMethodSettingsInterface> => {
+    getMethods = async(accountId: string, refresh = false): Promise<PaymentMethodSettingsInterface> => {
         try {
             return await this.httpClient.get(
                 `${this.baseUrl}/${accountId}/methods`,
@@ -103,7 +106,7 @@ export class PaymentAccountService extends BaseService<PaymentProviderAccountInt
         }
     }
 
-    updateMethods = async(accountId: string, methods: Record<string, boolean>): Promise<StripeMethodSettingsInterface> => {
+    updateMethods = async(accountId: string, methods: Record<string, boolean>): Promise<PaymentMethodSettingsInterface> => {
         try {
             return await this.httpClient.patch(
                 `${this.baseUrl}/${accountId}/methods`,

@@ -16,21 +16,18 @@ export interface PaymentProviderAccountInterface {
     defaultCurrency?: string;
     lastSyncedAt?: string;
 }
-export interface StripeMethodSettingInterface {
+export interface PaymentMethodSettingInterface {
     code: string;
     label: string;
-    inStripe: boolean;
+    availableAtProvider: boolean;
     offered: boolean;
     supported: boolean;
     warning?: string;
-    dashboardUrl?: string;
+    providerDashboardUrl?: string;
 }
-export interface StripeMethodSettingsInterface {
-    methods: StripeMethodSettingInterface[];
-    wallets: {
-        applePay: boolean;
-        googlePay: boolean;
-    };
+export interface PaymentMethodSettingsInterface {
+    methods: PaymentMethodSettingInterface[];
+    providerData?: Record<string, unknown>;
     methodsReadAt?: string;
     methodsReadFailed: boolean;
 }
@@ -44,6 +41,6 @@ export declare class PaymentAccountService extends BaseService<PaymentProviderAc
     }>;
     disconnect: (accountId: string) => Promise<PaymentProviderAccountInterface>;
     updateShopIds: (accountId: string, shopIds: string[]) => Promise<PaymentProviderAccountInterface>;
-    getMethods: (accountId: string, refresh?: boolean) => Promise<StripeMethodSettingsInterface>;
-    updateMethods: (accountId: string, methods: Record<string, boolean>) => Promise<StripeMethodSettingsInterface>;
+    getMethods: (accountId: string, refresh?: boolean) => Promise<PaymentMethodSettingsInterface>;
+    updateMethods: (accountId: string, methods: Record<string, boolean>) => Promise<PaymentMethodSettingsInterface>;
 }
