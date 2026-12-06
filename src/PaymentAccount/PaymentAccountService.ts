@@ -19,6 +19,28 @@ export interface PaymentProviderAccountInterface
     lastSyncedAt?: string;
 }
 
+export interface PaymentMethodSettingInterface
+{
+    code: string;
+    label: string;
+    // State on the payment provider's side (read-only)
+    availableAtProvider: boolean;
+    // Our toggle: offered at checkout
+    offered: boolean;
+    supported: boolean;
+    warning?: string;
+    providerDashboardUrl?: string;
+}
+
+export interface PaymentMethodSettingsInterface
+{
+    methods: PaymentMethodSettingInterface[];
+    // Data only some providers have (e.g. Stripe: { wallets: { applePay, googlePay } })
+    providerData?: Record<string, unknown>;
+    methodsReadAt?: string;
+    methodsReadFailed: boolean;
+}
+
 export class PaymentAccountService extends BaseService<PaymentProviderAccountInterface>
 {
     protected baseUrl = `${this.params.extensionApiUrl}/accounts`;
@@ -70,5 +92,30 @@ export class PaymentAccountService extends BaseService<PaymentProviderAccountInt
         )
 
         return account;
+    }
+
+    getMethods = async(accountId: string, refresh = false): Promise<PaymentMethodSettingsInterface> => {
+        try {
+            return await this.httpClient.get(
+                `${this.baseUrl}/${accountId}/methods`,
+                { ...this.requestParams, ...(refresh ? { refresh: 'true' } : {}) },
+                {}
+            )
+        } catch (error: any) {
+            throw new Error(error.response?.data?.message ?? error.message)
+        }
+    }
+
+    updateMethods = async(accountId: string, methods: Record<string, boolean>): Promise<PaymentMethodSettingsInterface> => {
+        try {
+            return await this.httpClient.patch(
+                `${this.baseUrl}/${accountId}/methods`,
+                { methods },
+                this.requestParams,
+                {}
+            )
+        } catch (error: any) {
+            throw new Error(error.response?.data?.message ?? error.message)
+        }
     }
 }

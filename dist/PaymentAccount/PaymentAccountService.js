@@ -44,6 +44,24 @@ class PaymentAccountService extends BaseService_1.BaseService {
             const account = yield this.httpClient.patch(`${this.baseUrl}/${accountId}`, { shopIds }, this.requestParams, {});
             return account;
         });
+        this.getMethods = (accountId, refresh = false) => __awaiter(this, void 0, void 0, function* () {
+            var _g, _h, _j;
+            try {
+                return yield this.httpClient.get(`${this.baseUrl}/${accountId}/methods`, Object.assign(Object.assign({}, this.requestParams), (refresh ? { refresh: 'true' } : {})), {});
+            }
+            catch (error) {
+                throw new Error((_j = (_h = (_g = error.response) === null || _g === void 0 ? void 0 : _g.data) === null || _h === void 0 ? void 0 : _h.message) !== null && _j !== void 0 ? _j : error.message);
+            }
+        });
+        this.updateMethods = (accountId, methods) => __awaiter(this, void 0, void 0, function* () {
+            var _k, _l, _m;
+            try {
+                return yield this.httpClient.patch(`${this.baseUrl}/${accountId}/methods`, { methods }, this.requestParams, {});
+            }
+            catch (error) {
+                throw new Error((_m = (_l = (_k = error.response) === null || _k === void 0 ? void 0 : _k.data) === null || _l === void 0 ? void 0 : _l.message) !== null && _m !== void 0 ? _m : error.message);
+            }
+        });
     }
 }
 exports.PaymentAccountService = PaymentAccountService;
