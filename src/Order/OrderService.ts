@@ -97,6 +97,20 @@ export class OrderService extends BaseService<OrderInterface, OrderCreateInterfa
         return order;
     }
 
+    changeStatus = async(orderId: string, status: string): Promise<OrderInterface> =>
+    {
+        try {
+            return await this.httpClient.post(
+                `${this.baseUrl}/${orderId}/status`,
+                { status },
+                this.requestParams,
+                this.requestHeaders
+            );
+        } catch (error: any) {
+            throw new Error(error.response?.data?.message ?? error.message)
+        }
+    }
+
     markAsPaid = async(orderId: string): Promise<OrderInterface> =>
     {
         try {

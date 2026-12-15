@@ -68,6 +68,7 @@ export declare class OrderService extends BaseService<OrderInterface, OrderCreat
     protected baseUrl: string;
     constructor(params: ApiParamsInterface, httpClient: HttpClient, orderCalculator: OrderCalculator);
     confirm: (orderId: string) => Promise<OrderInterface>;
+    changeStatus: (orderId: string, status: string) => Promise<OrderInterface>;
     markAsPaid: (orderId: string) => Promise<OrderInterface>;
     addPayment: (orderId: string, payment: OrderPaymentAddInterface) => Promise<OrderInterface>;
     updatePaymentStatus: (orderId: string, paymentId: string, status: string) => Promise<OrderInterface>;
